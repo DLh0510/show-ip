@@ -1,8 +1,11 @@
-name: Build EXE
+name: Build and Release EXE
 
 on:
   push:
-    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -14,7 +17,6 @@ jobs:
           python-version: "3.11"
       - run: pip install pyinstaller
       - run: pyinstaller --onefile --noconsole --name show_ip show_ip.py
-      - uses: actions/upload-artifact@v4
+      - uses: softprops/action-gh-release@v2
         with:
-          name: show_ip
-          path: dist/show_ip.exe
+          files: dist/show_ip.exe
