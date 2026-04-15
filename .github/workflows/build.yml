@@ -17,6 +17,9 @@ jobs:
           python-version: "3.11"
       - run: pip install pyinstaller
       - run: pyinstaller --onefile --noconsole --name show_ip show_ip.py
+      - run: pyinstaller --onefile --uac-admin --name set_network set_network.py
       - uses: softprops/action-gh-release@v2
         with:
-          files: dist/show_ip.exe
+          files: |
+            dist/show_ip.exe
+            dist/set_network.exe
